@@ -65,3 +65,11 @@ select Loan_ID,c_id,Loan_Amount,lag(Loan_Amount) over(order by Loan_Amount desc)
 -- task 7
 select Loan_ID,c_id,Loan_Amount,lead(Loan_Amount) over(order by Loan_Amount desc)  as " next_Loan_Amount" from loans;
 
+select * from loans;
+
+
+select Loan_ID,loan_amount,c_id,row_number() over (partition by c_id order by loan_amount desc) from loans;
+
+insert into loans values (306,300000,8.5,"25-06-09","35-07-08",101);
+
+select  Loan_ID,loan_amount,c_id,sum(loan_amount) over (order by loan_amount) from loans;
